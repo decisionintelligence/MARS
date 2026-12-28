@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "mode": "multivariate",
+  "description": "Multivariate MARS runtime with strict Eq.(4)-(6) statistical Curator (lambda=0 Dual-Gate + offline CuratorRuleBank alpha=0.3; set no_curator_prompt=true for rerank-only mode); supply your own licensed assets.",
+  "arguments": {
+    "benchmark": "../assets/data/lm_evaluation_data_M.jsonl",
+    "memory_benchmark": "../assets/data/lm_training_data_M.jsonl",
+    "output": "../outputs/multivariate_smoke/records.jsonl",
+    "encoder_checkpoint": "../assets/encoders/multivariate_dualgate/checkpoint_best_M_dualgate_lambda0_v1.pt",
+    "encoder_config": "../assets/encoders/multivariate_dualgate/config.json",
+    "skillhub": "../assets/curator/curator_rules_multivariate.json",
+    "actor_model": "../assets/models/Qwen3.5-9B",
+    "critic_model": "../assets/models/ChatTS-8B",
+    "chatts_repo": "../assets/ChatTS",
+    "actor_backend": "vllm",
+    "critic_backend": "vllm",
+    "actor_device": "cuda:1",
+    "critic_device": "cuda:0",
+    "encoder_device": "cuda:0",
+    "dtype": "bfloat16",
+    "top_m": 20,
+    "top_k": 5,
+    "actor_case_count": 5,
+    "skill_alpha": 0.3,
+    "no_curator_prompt": false,
+    "max_rounds": 3,
+    "early_stop_confidence": 0.7,
+    "actor_gpu_memory_utilization": 0.80,
+    "critic_gpu_memory_utilization": 0.70,
+    "embedding_batch_size": 8,
+    "eval_batch_size": 1
+  }
+}
